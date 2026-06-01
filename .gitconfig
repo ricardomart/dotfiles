@@ -1,0 +1,11 @@
+[user]
+	name = Ricardo Martinez
+	email = rmm783@gmail.com
+[init]
+	defaultBranch = main
+[core]
+	editor = vim
+[pull]
+	rebase = true
+[rerere]
+	enabled = true
