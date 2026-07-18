@@ -8,6 +8,8 @@ Personal configuration files for Linux (Fedora). Managed with a plain git repo.
 dotfiles/
 ├── .bashrc                              # Bash shell config
 ├── .gitconfig                           # Git global configuration
+├── .claude/
+│   └── settings.json                   # Claude Code CLI settings
 ├── .config/
 │   └── redshift/
 │       └── redshift.conf               # Redshift color temperature
@@ -42,6 +44,17 @@ Global Git configuration applied to all repos.
 - `core.editor vim` — vim used for commit messages
 - `pull.rebase true` — `git pull` rebases instead of merging
 - `rerere.enabled true` — remembers and reuses conflict resolutions
+
+---
+
+### `~/.claude/settings.json`
+Settings for the [Claude Code](https://claude.com/claude-code) CLI.
+
+- `model opus` / `effortLevel high` — default model and reasoning effort
+- `permissions.allow` — pre-approved read-only tools and Bash commands (e.g. `cat`, `grep`, `find`, `jq`, `rg`) so they run without prompting
+- `enabledPlugins` / `extraKnownMarketplaces` — enables the `token-optimizer` plugin from its GitHub marketplace
+- `cleanupPeriodDays 99999` — effectively retains chat transcripts indefinitely
+- `editorMode normal` / `tui default` — editor and TUI preferences
 
 ---
 
