@@ -9,3 +9,9 @@
 	rebase = true
 [rerere]
 	enabled = true
+[branch]
+	sort = -committerdate
+[tag]
+	sort = -v:refname
+[alias]
+	br = branch --format='%(HEAD) %(align:20)%(refname:short)%(end) %(committerdate:relative)'

@@ -15,8 +15,6 @@ dotfiles/
 │       └── redshift.conf               # Redshift color temperature
 └── system/                             # System-level files (require sudo to deploy)
     └── etc/
-        ├── sysctl.d/
-        │   └── 99-local.conf           # Kernel parameter overrides
         └── X11/
             └── xorg.conf.d/
                 ├── 20-amdgpu.conf      # Xorg config for AMD GPUs
@@ -44,6 +42,18 @@ Global Git configuration applied to all repos.
 - `core.editor vim` — vim used for commit messages
 - `pull.rebase true` — `git pull` rebases instead of merging
 - `rerere.enabled true` — remembers and reuses conflict resolutions
+- `branch.sort -committerdate` — `git branch` lists most-recently-committed first instead of alphabetically
+- `tag.sort -v:refname` — `git tag` lists newest version first, using version-aware ordering (`v0.10` above `v0.9`, which plain alphabetical gets wrong)
+- `alias.br` — `git branch` with a compact format: current-branch marker, aligned name, relative commit date
+
+`git br` output:
+```
+  beta-recent          35 hours ago
+  alpha-newest         5 days ago
+  mid-feature          4 months ago
+  zeta-oldest          7 months ago
+* main                 8 months ago
+```
 
 ---
 
@@ -66,19 +76,6 @@ Configuration for [Redshift](http://jonls.dk/redshift/), which adjusts screen co
 - Transitions: disabled (instant switch)
 - Location: manual (Miami, FL area)
 - Adjustment method: RandR
-
----
-
-### `system/etc/sysctl.d/99-local.conf`
-Kernel parameter overrides loaded by `sysctl` at boot via the `sysctl.d` drop-in mechanism. Overrides values in `/etc/sysctl.conf` without modifying it.
-
-- `vm.swappiness=1` — minimizes swap usage, keeping data in RAM as long as possible
-
-Deploy with:
-```bash
-sudo cp system/etc/sysctl.d/99-local.conf /etc/sysctl.d/99-local.conf
-sudo sysctl --system
-```
 
 ---
 
@@ -111,7 +108,6 @@ cp -r .config/ ~/
 System files require root and live under `system/` mirroring the real filesystem path from `/`:
 
 ```bash
-sudo cp system/etc/sysctl.d/99-local.conf /etc/sysctl.d/
 sudo cp system/etc/X11/xorg.conf.d/20-amdgpu.conf /etc/X11/xorg.conf.d/
 sudo cp system/etc/X11/xorg.conf.d/20-intel.conf /etc/X11/xorg.conf.d/
 ```
