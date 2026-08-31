@@ -15,6 +15,11 @@ dotfiles/
 │       └── redshift.conf               # Redshift color temperature
 └── system/                             # System-level files (require sudo to deploy)
     └── etc/
+        ├── dnf/
+        │   └── dnf.conf                # DNF package manager settings
+        ├── udev/
+        │   └── rules.d/
+        │       └── 51-gcadapter.rules  # udev rule for GameCube controller adapter
         └── X11/
             └── xorg.conf.d/
                 ├── 20-amdgpu.conf      # Xorg config for AMD GPUs
@@ -79,6 +84,30 @@ Configuration for [Redshift](http://jonls.dk/redshift/), which adjusts screen co
 
 ---
 
+### `system/etc/dnf/dnf.conf`
+Configuration for the DNF package manager. Only the non-default setting is kept; everything else falls back to the values documented in `man dnf.conf`.
+
+- `max_parallel_downloads=6` — raises the concurrent download limit from the default of 3
+
+Deploy with:
+```bash
+sudo cp system/etc/dnf/dnf.conf /etc/dnf/dnf.conf
+```
+
+---
+
+### `system/etc/udev/rules.d/51-gcadapter.rules`
+udev rule for the Wii U / Switch GameCube controller adapter (USB ID `057e:0337`). Applies the `uaccess` tag so the logged-in user gets access to the device without root, which is what Dolphin needs to read the adapter directly.
+
+Deploy with:
+```bash
+sudo cp system/etc/udev/rules.d/51-gcadapter.rules /etc/udev/rules.d/
+sudo udevadm control --reload-rules && sudo udevadm trigger
+```
+The reload only affects devices plugged in afterward — unplug and reconnect the adapter if it was already attached.
+
+---
+
 ### `system/etc/X11/xorg.conf.d/20-amdgpu.conf`
 Xorg configuration for AMD GPUs. Enables the `amdgpu` driver with `TearFree` to eliminate screen tearing.
 
@@ -108,6 +137,13 @@ cp -r .config/ ~/
 System files require root and live under `system/` mirroring the real filesystem path from `/`:
 
 ```bash
+sudo cp system/etc/dnf/dnf.conf /etc/dnf/dnf.conf
+sudo cp system/etc/udev/rules.d/51-gcadapter.rules /etc/udev/rules.d/
 sudo cp system/etc/X11/xorg.conf.d/20-amdgpu.conf /etc/X11/xorg.conf.d/
 sudo cp system/etc/X11/xorg.conf.d/20-intel.conf /etc/X11/xorg.conf.d/
+```
+
+The udev rule needs a reload to take effect:
+```bash
+sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
